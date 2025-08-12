@@ -1,0 +1,28 @@
+# docker-compose.yml
+
+services:
+  locust-master:
+    image: locustio/locust
+    ports:
+      - "8089:8089"
+    volumes:
+      - ./locust_tests:/mnt/locust
+    working_dir: /mnt/locust
+    command: >
+      -f locustfile.py
+      --host=https://api.edgecoursebd.com
+      --master
+
+  locust-worker:
+    image: locustio/locust
+    volumes:
+      - ./locust_tests:/mnt/locust
+    working_dir: /mnt/locust
+    command: >
+      -f locustfile.py
+      --host=https://api.edgecoursebd.com
+      --worker
+      --master-host=locust-master
+    depends_on:
+      - locust-master
+    scale: 10

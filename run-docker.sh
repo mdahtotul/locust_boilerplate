@@ -1,0 +1,1 @@
+docker compose down && docker compose up --scale worker=10

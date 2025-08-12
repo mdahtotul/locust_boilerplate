@@ -1,0 +1,2 @@
+locust==2.38.1
+locust-cloud==1.26.3

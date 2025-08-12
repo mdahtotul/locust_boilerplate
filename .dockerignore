@@ -1,0 +1,23 @@
+# Git
+.git
+.gitignore
+.requirements.dev.txt
+
+#Docker
+.docker
+
+# Python
+app/__pycache__/
+app/*/__pycache__/
+app/*/*/__pycache__/
+app/*/*/*/__pycache__/
+app/*/*/*/*/__pycache__/
+
+.env/
+.venv/
+venv/
+run.bat
+commands.md
+requirements.md
+requirements.dev.txt
+media/
